@@ -15,7 +15,10 @@
 
 ## Документация
 
-- [Схема интеграций](docs/integration-roadmap/index.html) — статус: Pharmcenter (архив), прямые интеграции с поставщиками, roadmap
+- [Схема интеграций (GitHub Pages)](https://sania2007mav.github.io/030FalconFarm/integration-roadmap/)
+- [Схема интеграций (локально)](docs/integration-roadmap/index.html)
+
+Репозиторий: https://github.com/sania2007mav/030FalconFarm
 
 ## Сборка
 
