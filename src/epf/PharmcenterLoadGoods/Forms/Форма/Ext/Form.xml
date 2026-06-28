@@ -1,0 +1,2279 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Form xmlns="http://v8.1c.ru/8.3/xcf/logform" xmlns:app="http://v8.1c.ru/8.2/managed-application/core" xmlns:cfg="http://v8.1c.ru/8.1/data/enterprise/current-config" xmlns:dcscor="http://v8.1c.ru/8.1/data-composition-system/core" xmlns:dcssch="http://v8.1c.ru/8.1/data-composition-system/schema" xmlns:dcsset="http://v8.1c.ru/8.1/data-composition-system/settings" xmlns:ent="http://v8.1c.ru/8.1/data/enterprise" xmlns:lf="http://v8.1c.ru/8.2/managed-application/logform" xmlns:style="http://v8.1c.ru/8.1/data/ui/style" xmlns:sys="http://v8.1c.ru/8.1/data/ui/fonts/system" xmlns:v8="http://v8.1c.ru/8.1/data/core" xmlns:v8ui="http://v8.1c.ru/8.1/data/ui" xmlns:web="http://v8.1c.ru/8.1/data/ui/colors/web" xmlns:win="http://v8.1c.ru/8.1/data/ui/colors/windows" xmlns:xr="http://v8.1c.ru/8.3/xcf/readable" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="2.20">
+	<Title>
+		<v8:item>
+			<v8:lang>ru</v8:lang>
+			<v8:content>Загрузка данных Pharmcenter</v8:content>
+		</v8:item>
+	</Title>
+	<AutoTitle>false</AutoTitle>
+	<AutoCommandBar name="ФормаКоманднаяПанель" id="-1">
+		<Autofill>false</Autofill>
+	</AutoCommandBar>
+	<Events>
+		<Event name="OnCreateAtServer">ПриСозданииНаСервере</Event>
+	</Events>
+	<ChildItems>
+		<UsualGroup name="ГруппаНастройки" id="10">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подключение</v8:content>
+				</v8:item>
+			</Title>
+			<Group>Vertical</Group>
+			<ExtendedTooltip name="ГруппаНастройкиРасширеннаяПодсказка" id="110"/>
+			<ChildItems>
+				<InputField name="Логин" id="11">
+					<DataPath>Объект.Логин</DataPath>
+					<ContextMenu name="ЛогинКонтекстноеМеню" id="12"/>
+					<ExtendedTooltip name="ЛогинРасширеннаяПодсказка" id="111"/>
+				</InputField>
+				<InputField name="Пароль" id="13">
+					<DataPath>Объект.Пароль</DataPath>
+					<ContextMenu name="ПарольКонтекстноеМеню" id="14"/>
+					<ExtendedTooltip name="ПарольРасширеннаяПодсказка" id="112"/>
+				</InputField>
+			</ChildItems>
+		</UsualGroup>
+		<Pages name="Вкладки" id="200">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Разделы</v8:content>
+				</v8:item>
+			</Title>
+			<PagesRepresentation>TabsOnTop</PagesRepresentation>
+			<ExtendedTooltip name="ВкладкиРасширеннаяПодсказка" id="210"/>
+			<ChildItems>
+				<Page name="СтраницаНоменклатура" id="201">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номенклатура</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаНоменклатураРасширеннаяПодсказка" id="211"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПараметрыНоменклатуры" id="21">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры загрузки</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<ExtendedTooltip name="ГруппаПараметрыНоменклатурыРасширеннаяПодсказка" id="212"/>
+							<ChildItems>
+								<InputField name="Количество" id="15">
+									<DataPath>Объект.Количество</DataPath>
+									<ContextMenu name="КоличествоКонтекстноеМеню" id="16"/>
+									<ExtendedTooltip name="КоличествоРасширеннаяПодсказка" id="113"/>
+								</InputField>
+								<InputField name="Смещение" id="17">
+									<DataPath>Объект.Смещение</DataPath>
+									<ContextMenu name="СмещениеКонтекстноеМеню" id="18"/>
+									<ExtendedTooltip name="СмещениеРасширеннаяПодсказка" id="114"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаКомандыНоменклатура" id="300">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Действия</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ГруппаКомандыНоменклатураРасширеннаяПодсказка" id="301"/>
+							<ChildItems>
+								<Button name="КнопкаЗагрузитьСPharmcenter" id="302">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗагрузитьСPharmcenter</CommandName>
+									<ExtendedTooltip name="КнопкаЗагрузитьСPharmcenterРасширеннаяПодсказка" id="303"/>
+								</Button>
+								<Button name="КнопкаСоздатьНоменклатуру" id="304">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СоздатьНоменклатуру</CommandName>
+									<ExtendedTooltip name="КнопкаСоздатьНоменклатуруРасширеннаяПодсказка" id="305"/>
+								</Button>
+								<Button name="КнопкаЗаписатьШтрихкоды" id="449">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗаписатьШтрихкоды</CommandName>
+									<ExtendedTooltip name="КнопкаЗаписатьШтрихкодыРасширеннаяПодсказка" id="450"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаСоздание" id="20">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Создание в 1С</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ExtendedTooltip name="ГруппаСозданиеРасширеннаяПодсказка" id="120"/>
+							<ChildItems>
+								<InputField name="ВидНоменклатуры" id="22">
+									<DataPath>ВидНоменклатуры</DataPath>
+									<ContextMenu name="ВидНоменклатурыКонтекстноеМеню" id="23"/>
+									<ExtendedTooltip name="ВидНоменклатурыРасширеннаяПодсказка" id="121"/>
+								</InputField>
+								<InputField name="ВидЦены" id="24">
+									<DataPath>ВидЦены</DataPath>
+									<ContextMenu name="ВидЦеныКонтекстноеМеню" id="25"/>
+									<ExtendedTooltip name="ВидЦеныРасширеннаяПодсказка" id="122"/>
+								</InputField>
+								<CheckBoxField name="ПерезаполнитьСуществующие" id="26">
+									<DataPath>Объект.ПерезаполнитьСуществующие</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Перезаполнять имеющиеся товарные позиции</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ПерезаполнитьСуществующиеКонтекстноеМеню" id="27"/>
+									<ExtendedTooltip name="ПерезаполнитьСуществующиеРасширеннаяПодсказка" id="123"/>
+								</CheckBoxField>
+							</ChildItems>
+						</UsualGroup>
+						<LabelField name="Статус" id="30">
+							<DataPath>Статус</DataPath>
+							<ContextMenu name="СтатусКонтекстноеМеню" id="31"/>
+							<ExtendedTooltip name="СтатусРасширеннаяПодсказка" id="130"/>
+						</LabelField>
+						<Table name="Товары" id="40">
+							<DataPath>Товары</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ТоварыКонтекстноеМеню" id="347"/>
+							<AutoCommandBar name="ТоварыКоманднаяПанель" id="348"/>
+							<ExtendedTooltip name="ТоварыРасширеннаяПодсказка" id="140"/>
+							<SearchStringAddition name="ТоварыСтрокаПоиска" id="349">
+								<AdditionSource>
+									<Item>Товары</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыСтрокаПоискаКонтекстноеМеню" id="350"/>
+								<ExtendedTooltip name="ТоварыСтрокаПоискаРасширеннаяПодсказка" id="351"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТоварыСостояниеПросмотра" id="352">
+								<AdditionSource>
+									<Item>Товары</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыСостояниеПросмотраКонтекстноеМеню" id="353"/>
+								<ExtendedTooltip name="ТоварыСостояниеПросмотраРасширеннаяПодсказка" id="354"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТоварыУправлениеПоиском" id="355">
+								<AdditionSource>
+									<Item>Товары</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыУправлениеПоискомКонтекстноеМеню" id="356"/>
+								<ExtendedTooltip name="ТоварыУправлениеПоискомРасширеннаяПодсказка" id="357"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="ТоварыЗагружать" id="41">
+									<DataPath>Товары.Загружать</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ТоварыЗагружатьКонтекстноеМеню" id="42"/>
+									<ExtendedTooltip name="ТоварыЗагружатьРасширеннаяПодсказка" id="141"/>
+								</CheckBoxField>
+								<InputField name="ТоварыIDPharmcenter" id="43">
+									<DataPath>Товары.IDPharmcenter</DataPath>
+									<ContextMenu name="ТоварыIDPharmcenterКонтекстноеМеню" id="44"/>
+									<ExtendedTooltip name="ТоварыIDPharmcenterРасширеннаяПодсказка" id="142"/>
+								</InputField>
+								<InputField name="ТоварыНаименование" id="45">
+									<DataPath>Товары.Наименование</DataPath>
+									<ContextMenu name="ТоварыНаименованиеКонтекстноеМеню" id="46"/>
+									<ExtendedTooltip name="ТоварыНаименованиеРасширеннаяПодсказка" id="143"/>
+								</InputField>
+								<InputField name="ТоварыПроизводитель" id="47">
+									<DataPath>Товары.Производитель</DataPath>
+									<ContextMenu name="ТоварыПроизводительКонтекстноеМеню" id="48"/>
+									<ExtendedTooltip name="ТоварыПроизводительРасширеннаяПодсказка" id="144"/>
+								</InputField>
+								<InputField name="ТоварыМарка" id="61">
+									<DataPath>Товары.Марка</DataPath>
+									<ContextMenu name="ТоварыМаркаКонтекстноеМеню" id="62"/>
+									<ExtendedTooltip name="ТоварыМаркаРасширеннаяПодсказка" id="151"/>
+								</InputField>
+								<InputField name="ТоварыЕдиницаИзмерения" id="63">
+									<DataPath>Товары.ЕдиницаИзмерения</DataPath>
+									<ContextMenu name="ТоварыЕдиницаИзмеренияКонтекстноеМеню" id="64"/>
+									<ExtendedTooltip name="ТоварыЕдиницаИзмеренияРасширеннаяПодсказка" id="152"/>
+								</InputField>
+								<InputField name="ТоварыМНН" id="49">
+									<DataPath>Товары.МНН</DataPath>
+									<ContextMenu name="ТоварыМННКонтекстноеМеню" id="50"/>
+									<ExtendedTooltip name="ТоварыМННРасширеннаяПодсказка" id="145"/>
+								</InputField>
+								<InputField name="ТоварыДозировка" id="610">
+									<DataPath>Товары.Дозировка</DataPath>
+									<ContextMenu name="ТоварыДозировкаКонтекстноеМеню" id="614"/>
+									<ExtendedTooltip name="ТоварыДозировкаРасширеннаяПодсказка" id="615"/>
+								</InputField>
+								<InputField name="ТоварыФормаВыпуска" id="611">
+									<DataPath>Товары.ФормаВыпуска</DataPath>
+									<ContextMenu name="ТоварыФормаВыпускаКонтекстноеМеню" id="616"/>
+									<ExtendedTooltip name="ТоварыФормаВыпускаРасширеннаяПодсказка" id="617"/>
+								</InputField>
+								<InputField name="ТоварыСрокГодности" id="612">
+									<DataPath>Товары.СрокГодности</DataPath>
+									<ContextMenu name="ТоварыСрокГодностиКонтекстноеМеню" id="618"/>
+									<ExtendedTooltip name="ТоварыСрокГодностиРасширеннаяПодсказка" id="619"/>
+								</InputField>
+								<InputField name="ТоварыНомерСерии" id="613">
+									<DataPath>Товары.НомерСерии</DataPath>
+									<ContextMenu name="ТоварыНомерСерииКонтекстноеМеню" id="620"/>
+									<ExtendedTooltip name="ТоварыНомерСерииРасширеннаяПодсказка" id="621"/>
+								</InputField>
+								<InputField name="ТоварыШтрихкод" id="51">
+									<DataPath>Товары.Штрихкод</DataPath>
+									<ContextMenu name="ТоварыШтрихкодКонтекстноеМеню" id="52"/>
+									<ExtendedTooltip name="ТоварыШтрихкодРасширеннаяПодсказка" id="146"/>
+								</InputField>
+								<InputField name="ТоварыЦена" id="53">
+									<DataPath>Товары.Цена</DataPath>
+									<ContextMenu name="ТоварыЦенаКонтекстноеМеню" id="54"/>
+									<ExtendedTooltip name="ТоварыЦенаРасширеннаяПодсказка" id="147"/>
+								</InputField>
+								<InputField name="ТоварыПоставщик" id="55">
+									<DataPath>Товары.Поставщик</DataPath>
+									<ContextMenu name="ТоварыПоставщикКонтекстноеМеню" id="56"/>
+									<ExtendedTooltip name="ТоварыПоставщикРасширеннаяПодсказка" id="148"/>
+								</InputField>
+								<InputField name="ТоварыАннотация" id="57">
+									<DataPath>Товары.Аннотация</DataPath>
+									<ContextMenu name="ТоварыАннотацияКонтекстноеМеню" id="58"/>
+									<ExtendedTooltip name="ТоварыАннотацияРасширеннаяПодсказка" id="149"/>
+								</InputField>
+								<InputField name="ТоварыНоменклатура" id="59">
+									<DataPath>Товары.Номенклатура</DataPath>
+									<ContextMenu name="ТоварыНоменклатураКонтекстноеМеню" id="60"/>
+									<ExtendedTooltip name="ТоварыНоменклатураРасширеннаяПодсказка" id="150"/>
+								</InputField>
+								<InputField name="ТоварыОшибкаЗаписи" id="65">
+									<DataPath>Товары.ОшибкаЗаписи</DataPath>
+									<ContextMenu name="ТоварыОшибкаЗаписиКонтекстноеМеню" id="66"/>
+									<ExtendedTooltip name="ТоварыОшибкаЗаписиРасширеннаяПодсказка" id="153"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаЗаказы" id="202">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заказы</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаЗаказыРасширеннаяПодсказка" id="213"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПараметрыЗаказов" id="70">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры загрузки</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<ExtendedTooltip name="ГруппаПараметрыЗаказовРасширеннаяПодсказка" id="214"/>
+							<ChildItems>
+								<InputField name="КоличествоЗаказов" id="71">
+									<DataPath>Объект.Количество</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Количество</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="КоличествоЗаказовКонтекстноеМеню" id="72"/>
+									<ExtendedTooltip name="КоличествоЗаказовРасширеннаяПодсказка" id="215"/>
+								</InputField>
+								<InputField name="СмещениеЗаказов" id="73">
+									<DataPath>Объект.Смещение</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Смещение (skip)</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="СмещениеЗаказовКонтекстноеМеню" id="74"/>
+									<ExtendedTooltip name="СмещениеЗаказовРасширеннаяПодсказка" id="216"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаКомандыЗаказы" id="310">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Действия</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ГруппаКомандыЗаказыРасширеннаяПодсказка" id="311"/>
+							<ChildItems>
+								<Button name="КнопкаЗагрузитьЗаказы" id="312">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗагрузитьЗаказы</CommandName>
+									<ExtendedTooltip name="КнопкаЗагрузитьЗаказыРасширеннаяПодсказка" id="313"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<LabelField name="СтатусЗаказов" id="75">
+							<DataPath>СтатусЗаказов</DataPath>
+							<ContextMenu name="СтатусЗаказовКонтекстноеМеню" id="76"/>
+							<ExtendedTooltip name="СтатусЗаказовРасширеннаяПодсказка" id="217"/>
+						</LabelField>
+						<Table name="Заказы" id="80">
+							<DataPath>Заказы</DataPath>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ЗаказыКонтекстноеМеню" id="358"/>
+							<AutoCommandBar name="ЗаказыКоманднаяПанель" id="359"/>
+							<ExtendedTooltip name="ЗаказыРасширеннаяПодсказка" id="218"/>
+							<SearchStringAddition name="ЗаказыСтрокаПоиска" id="360">
+								<AdditionSource>
+									<Item>Заказы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЗаказыСтрокаПоискаКонтекстноеМеню" id="361"/>
+								<ExtendedTooltip name="ЗаказыСтрокаПоискаРасширеннаяПодсказка" id="362"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ЗаказыСостояниеПросмотра" id="363">
+								<AdditionSource>
+									<Item>Заказы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ЗаказыСостояниеПросмотраКонтекстноеМеню" id="364"/>
+								<ExtendedTooltip name="ЗаказыСостояниеПросмотраРасширеннаяПодсказка" id="365"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ЗаказыУправлениеПоиском" id="366">
+								<AdditionSource>
+									<Item>Заказы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ЗаказыУправлениеПоискомКонтекстноеМеню" id="367"/>
+								<ExtendedTooltip name="ЗаказыУправлениеПоискомРасширеннаяПодсказка" id="368"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<InputField name="ЗаказыID" id="81">
+									<DataPath>Заказы.ID</DataPath>
+									<ContextMenu name="ЗаказыIDКонтекстноеМеню" id="82"/>
+									<ExtendedTooltip name="ЗаказыIDРасширеннаяПодсказка" id="219"/>
+								</InputField>
+								<InputField name="ЗаказыДатаСоздания" id="83">
+									<DataPath>Заказы.ДатаСоздания</DataPath>
+									<ContextMenu name="ЗаказыДатаСозданияКонтекстноеМеню" id="84"/>
+									<ExtendedTooltip name="ЗаказыДатаСозданияРасширеннаяПодсказка" id="220"/>
+								</InputField>
+								<InputField name="ЗаказыДатаОтправки" id="85">
+									<DataPath>Заказы.ДатаОтправки</DataPath>
+									<ContextMenu name="ЗаказыДатаОтправкиКонтекстноеМеню" id="86"/>
+									<ExtendedTooltip name="ЗаказыДатаОтправкиРасширеннаяПодсказка" id="221"/>
+								</InputField>
+								<InputField name="ЗаказыСтатус" id="87">
+									<DataPath>Заказы.Статус</DataPath>
+									<ContextMenu name="ЗаказыСтатусКонтекстноеМеню" id="88"/>
+									<ExtendedTooltip name="ЗаказыСтатусРасширеннаяПодсказка" id="222"/>
+								</InputField>
+								<InputField name="ЗаказыФилиал" id="89">
+									<DataPath>Заказы.Филиал</DataPath>
+									<ContextMenu name="ЗаказыФилиалКонтекстноеМеню" id="90"/>
+									<ExtendedTooltip name="ЗаказыФилиалРасширеннаяПодсказка" id="223"/>
+								</InputField>
+								<InputField name="ЗаказыДистрибьютор" id="91">
+									<DataPath>Заказы.Дистрибьютор</DataPath>
+									<ContextMenu name="ЗаказыДистрибьюторКонтекстноеМеню" id="92"/>
+									<ExtendedTooltip name="ЗаказыДистрибьюторРасширеннаяПодсказка" id="224"/>
+								</InputField>
+								<InputField name="ЗаказыСпособОплаты" id="93">
+									<DataPath>Заказы.СпособОплаты</DataPath>
+									<ContextMenu name="ЗаказыСпособОплатыКонтекстноеМеню" id="94"/>
+									<ExtendedTooltip name="ЗаказыСпособОплатыРасширеннаяПодсказка" id="225"/>
+								</InputField>
+								<InputField name="ЗаказыКоличествоПозиций" id="95">
+									<DataPath>Заказы.КоличествоПозиций</DataPath>
+									<ContextMenu name="ЗаказыКоличествоПозицийКонтекстноеМеню" id="96"/>
+									<ExtendedTooltip name="ЗаказыКоличествоПозицийРасширеннаяПодсказка" id="226"/>
+								</InputField>
+								<InputField name="ЗаказыСумма" id="97">
+									<DataPath>Заказы.Сумма</DataPath>
+									<ContextMenu name="ЗаказыСуммаКонтекстноеМеню" id="98"/>
+									<ExtendedTooltip name="ЗаказыСуммаРасширеннаяПодсказка" id="227"/>
+								</InputField>
+								<InputField name="ЗаказыКомментарий" id="99">
+									<DataPath>Заказы.Комментарий</DataPath>
+									<ContextMenu name="ЗаказыКомментарийКонтекстноеМеню" id="100"/>
+									<ExtendedTooltip name="ЗаказыКомментарийРасширеннаяПодсказка" id="228"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаОбратныеЗаказы" id="203">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Обратные заказы</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаОбратныеЗаказыРасширеннаяПодсказка" id="229"/>
+					<ChildItems>
+						<CheckBoxField name="ПодгружатьНоменклатуруИзЗаказов1" id="440">
+							<DataPath>Объект.ПодгружатьНоменклатуруИзЗаказов</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПодгружатьНоменклатуруИзЗаказов1КонтекстноеМеню" id="441"/>
+							<ExtendedTooltip name="ПодгружатьНоменклатуруИзЗаказов1РасширеннаяПодсказка" id="442"/>
+						</CheckBoxField>
+						<CheckBoxField name="ЗагружатьАннотацииИзЗаказов1" id="443">
+							<DataPath>Объект.ЗагружатьАннотацииИзЗаказов</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЗагружатьАннотацииИзЗаказов1КонтекстноеМеню" id="444"/>
+							<ExtendedTooltip name="ЗагружатьАннотацииИзЗаказов1РасширеннаяПодсказка" id="445"/>
+						</CheckBoxField>
+						<CheckBoxField name="ОбогащатьМННИзСправочника1" id="446">
+							<DataPath>Объект.ОбогащатьМННИзСправочника</DataPath>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОбогащатьМННИзСправочника1КонтекстноеМеню" id="447"/>
+							<ExtendedTooltip name="ОбогащатьМННИзСправочника1РасширеннаяПодсказка" id="448"/>
+						</CheckBoxField>
+						<UsualGroup name="ГруппаПараметрыАрхива" id="160">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры загрузки</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<ExtendedTooltip name="ГруппаПараметрыАрхиваРасширеннаяПодсказка" id="230"/>
+							<ChildItems>
+								<InputField name="ДатаНачалаАрхива" id="455">
+									<DataPath>ДатаНачалаАрхива</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата начала</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДатаНачалаАрхиваКонтекстноеМеню" id="456"/>
+									<ExtendedTooltip name="ДатаНачалаАрхиваРасширеннаяПодсказка" id="457">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Фильтр по дате отправки заказа на портал (sentDate). Пусто — без нижней границы.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+								</InputField>
+								<InputField name="ДатаОкончанияАрхива" id="458">
+									<DataPath>ДатаОкончанияАрхива</DataPath>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Дата окончания</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ДатаОкончанияАрхиваКонтекстноеМеню" id="459"/>
+									<ExtendedTooltip name="ДатаОкончанияАрхиваРасширеннаяПодсказка" id="460">
+										<Title formatted="false">
+											<v8:item>
+												<v8:lang>ru</v8:lang>
+												<v8:content>Фильтр по дате отправки заказа на портал (sentDate). Пусто — без верхней границы.</v8:content>
+											</v8:item>
+										</Title>
+									</ExtendedTooltip>
+								</InputField>
+								<InputField name="СтраницаАрхива" id="161">
+									<DataPath>СтраницаАрхива</DataPath>
+									<ContextMenu name="СтраницаАрхиваКонтекстноеМеню" id="162"/>
+									<ExtendedTooltip name="СтраницаАрхиваРасширеннаяПодсказка" id="231"/>
+								</InputField>
+								<InputField name="РазмерСтраницыАрхива" id="163">
+									<DataPath>РазмерСтраницыАрхива</DataPath>
+									<ContextMenu name="РазмерСтраницыАрхиваКонтекстноеМеню" id="164"/>
+									<ExtendedTooltip name="РазмерСтраницыАрхиваРасширеннаяПодсказка" id="232"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<CheckBoxField name="ПодгружатьНоменклатуруИзЗаказов" id="191">
+							<DataPath>Объект.ПодгружатьНоменклатуруИзЗаказов</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>После загрузки заказов извлечь номенклатуру в таблицу (без доп. запросов к API)</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ПодгружатьНоменклатуруИзЗаказовКонтекстноеМеню" id="192"/>
+							<ExtendedTooltip name="ПодгружатьНоменклатуруИзЗаказовРасширеннаяПодсказка" id="245"/>
+						</CheckBoxField>
+						<CheckBoxField name="ЗагружатьАннотацииИзЗаказов" id="622">
+							<DataPath>Объект.ЗагружатьАннотацииИзЗаказов</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Загружать аннотации (медленно, отдельный запрос на каждый товар)</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ЗагружатьАннотацииИзЗаказовКонтекстноеМеню" id="623"/>
+							<ExtendedTooltip name="ЗагружатьАннотацииИзЗаказовРасширеннаяПодсказка" id="624"/>
+						</CheckBoxField>
+						<CheckBoxField name="ОбогащатьМННИзСправочника" id="625">
+							<DataPath>Объект.ОбогащатьМННИзСправочника</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Загружать МНН из справочника (медленно, запрос ph.center на каждый товар)</v8:content>
+								</v8:item>
+							</Title>
+							<CheckBoxType>Auto</CheckBoxType>
+							<ContextMenu name="ОбогащатьМННИзСправочникаКонтекстноеМеню" id="626"/>
+							<ExtendedTooltip name="ОбогащатьМННИзСправочникаРасширеннаяПодсказка" id="627"/>
+						</CheckBoxField>
+						<UsualGroup name="ГруппаКомандыЗагрузкаАрхива" id="320">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Загрузка с Pharmcenter</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ГруппаКомандыЗагрузкаАрхиваРасширеннаяПодсказка" id="321"/>
+							<ChildItems>
+								<Button name="КнопкаСинхронизироватьОбратныеЗаказы" id="453">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СинхронизироватьОбратныеЗаказы</CommandName>
+									<ExtendedTooltip name="КнопкаСинхронизироватьОбратныеЗаказыРасширеннаяПодсказка" id="454"/>
+								</Button>
+								<Button name="КнопкаЗагрузитьАрхивныеЗаказы" id="322">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗагрузитьАрхивныеЗаказы</CommandName>
+									<ExtendedTooltip name="КнопкаЗагрузитьАрхивныеЗаказыРасширеннаяПодсказка" id="323"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаНастройкиАрхива" id="280">
+							<Group>Horizontal</Group>
+							<Representation>None</Representation>
+							<ShowTitle>false</ShowTitle>
+							<ExtendedTooltip name="ГруппаНастройкиАрхиваРасширеннаяПодсказка" id="281"/>
+							<ChildItems>
+								<UsualGroup name="ГруппаСозданиеИзЗаказов" id="193">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Создание номенклатуры в 1С</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ExtendedTooltip name="ГруппаСозданиеИзЗаказовРасширеннаяПодсказка" id="246"/>
+									<ChildItems>
+										<InputField name="ВидНоменклатурыАрхив" id="194">
+											<DataPath>ВидНоменклатуры</DataPath>
+											<ContextMenu name="ВидНоменклатурыАрхивКонтекстноеМеню" id="195"/>
+											<ExtendedTooltip name="ВидНоменклатурыАрхивРасширеннаяПодсказка" id="247"/>
+										</InputField>
+										<InputField name="ВидЦеныАрхив" id="196">
+											<DataPath>ВидЦены</DataPath>
+											<ContextMenu name="ВидЦеныАрхивКонтекстноеМеню" id="197"/>
+											<ExtendedTooltip name="ВидЦеныАрхивРасширеннаяПодсказка" id="248"/>
+										</InputField>
+										<CheckBoxField name="ПерезаполнитьСуществующиеАрхив" id="198">
+											<DataPath>Объект.ПерезаполнитьСуществующие</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Перезаполнять имеющиеся товарные позиции</v8:content>
+												</v8:item>
+											</Title>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="ПерезаполнитьСуществующиеАрхивКонтекстноеМеню" id="199"/>
+											<ExtendedTooltip name="ПерезаполнитьСуществующиеАрхивРасширеннаяПодсказка" id="249"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+								<UsualGroup name="ГруппаЗаказПоставщику" id="270">
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заказ поставщику в 1С</v8:content>
+										</v8:item>
+									</Title>
+									<Group>Vertical</Group>
+									<ExtendedTooltip name="ГруппаЗаказПоставщикуРасширеннаяПодсказка" id="271"/>
+									<ChildItems>
+										<CheckBoxField name="СоздаватьПоставщиков" id="272">
+											<DataPath>Объект.СоздаватьПоставщиков</DataPath>
+											<Title>
+												<v8:item>
+													<v8:lang>ru</v8:lang>
+													<v8:content>Создавать поставщиков, если не найдены</v8:content>
+												</v8:item>
+											</Title>
+											<CheckBoxType>Auto</CheckBoxType>
+											<ContextMenu name="СоздаватьПоставщиковКонтекстноеМеню" id="273"/>
+											<ExtendedTooltip name="СоздаватьПоставщиковРасширеннаяПодсказка" id="274"/>
+										</CheckBoxField>
+									</ChildItems>
+								</UsualGroup>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаКомандыИмпортВ1С" id="324">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Запись в 1С</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>None</Representation>
+							<ExtendedTooltip name="ГруппаКомандыИмпортВ1СРасширеннаяПодсказка" id="325"/>
+							<ChildItems>
+								<Button name="КнопкаИзвлечьНоменклатуруИзЗаказов" id="326">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ИзвлечьНоменклатуруИзЗаказов</CommandName>
+									<ExtendedTooltip name="КнопкаИзвлечьНоменклатуруИзЗаказовРасширеннаяПодсказка" id="327"/>
+								</Button>
+								<Button name="КнопкаСоздатьНоменклатуруИзЗаказов" id="328">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СоздатьНоменклатуруИзЗаказов</CommandName>
+									<ExtendedTooltip name="КнопкаСоздатьНоменклатуруИзЗаказовРасширеннаяПодсказка" id="329"/>
+								</Button>
+								<Button name="КнопкаЗаписатьШтрихкодыИзЗаказов" id="451">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗаписатьШтрихкодыИзЗаказов</CommandName>
+									<ExtendedTooltip name="КнопкаЗаписатьШтрихкодыИзЗаказовРасширеннаяПодсказка" id="452"/>
+								</Button>
+								<Button name="КнопкаЗаписатьОбратныйЗаказВ1С" id="330">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗаписатьОбратныйЗаказВ1С</CommandName>
+									<ExtendedTooltip name="КнопкаЗаписатьОбратныйЗаказВ1СРасширеннаяПодсказка" id="331"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<LabelDecoration name="ПодсказкаПодсветки" id="282">
+							<Title formatted="false">
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Зелёным — заказы, уже записанные в 1С. Голубым — позиции с существующей номенклатурой. В комментарии документов пишется «Pharmcenter ID …» — по нему ищется существующий заказ/поступление при повторной записи. Проведённые поступления не изменяются.</v8:content>
+								</v8:item>
+							</Title>
+							<ContextMenu name="ПодсказкаПодсветкиКонтекстноеМеню" id="283"/>
+							<ExtendedTooltip name="ПодсказкаПодсветкиРасширеннаяПодсказка" id="284"/>
+						</LabelDecoration>
+						<LabelField name="СтатусАрхива" id="165">
+							<DataPath>СтатусАрхива</DataPath>
+							<ContextMenu name="СтатусАрхиваКонтекстноеМеню" id="166"/>
+							<ExtendedTooltip name="СтатусАрхиваРасширеннаяПодсказка" id="233"/>
+						</LabelField>
+						<Table name="АрхивныеЗаказы" id="170">
+							<Height>8</Height>
+							<DataPath>АрхивныеЗаказы</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Обратные заказы Pharmcenter</v8:content>
+								</v8:item>
+							</Title>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="АрхивныеЗаказыКонтекстноеМеню" id="369"/>
+							<AutoCommandBar name="АрхивныеЗаказыКоманднаяПанель" id="370"/>
+							<ExtendedTooltip name="АрхивныеЗаказыРасширеннаяПодсказка" id="234"/>
+							<SearchStringAddition name="АрхивныеЗаказыСтрокаПоиска" id="371">
+								<AdditionSource>
+									<Item>АрхивныеЗаказы</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="АрхивныеЗаказыСтрокаПоискаКонтекстноеМеню" id="372"/>
+								<ExtendedTooltip name="АрхивныеЗаказыСтрокаПоискаРасширеннаяПодсказка" id="373"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="АрхивныеЗаказыСостояниеПросмотра" id="374">
+								<AdditionSource>
+									<Item>АрхивныеЗаказы</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="АрхивныеЗаказыСостояниеПросмотраКонтекстноеМеню" id="375"/>
+								<ExtendedTooltip name="АрхивныеЗаказыСостояниеПросмотраРасширеннаяПодсказка" id="376"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="АрхивныеЗаказыУправлениеПоиском" id="377">
+								<AdditionSource>
+									<Item>АрхивныеЗаказы</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="АрхивныеЗаказыУправлениеПоискомКонтекстноеМеню" id="378"/>
+								<ExtendedTooltip name="АрхивныеЗаказыУправлениеПоискомРасширеннаяПодсказка" id="379"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="АрхивныеЗаказыЗагружать" id="167">
+									<DataPath>АрхивныеЗаказы.Загружать</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="АрхивныеЗаказыЗагружатьКонтекстноеМеню" id="168"/>
+									<ExtendedTooltip name="АрхивныеЗаказыЗагружатьРасширеннаяПодсказка" id="291"/>
+								</CheckBoxField>
+								<CheckBoxField name="АрхивныеЗаказыЕстьВ1С" id="285">
+									<DataPath>АрхивныеЗаказы.ЕстьВ1С</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>В 1С</v8:content>
+										</v8:item>
+									</Title>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="АрхивныеЗаказыЕстьВ1СКонтекстноеМеню" id="286"/>
+									<ExtendedTooltip name="АрхивныеЗаказыЕстьВ1СРасширеннаяПодсказка" id="287"/>
+								</CheckBoxField>
+								<InputField name="АрхивныеЗаказыДокумент1С" id="288">
+									<DataPath>АрхивныеЗаказы.Документ1С</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Заказ поставщику</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="АрхивныеЗаказыДокумент1СКонтекстноеМеню" id="289"/>
+									<ExtendedTooltip name="АрхивныеЗаказыДокумент1СРасширеннаяПодсказка" id="290"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыДокументПоступления" id="264">
+									<DataPath>АрхивныеЗаказы.ДокументПоступления</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<Title>
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Поступление товаров</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="АрхивныеЗаказыДокументПоступленияКонтекстноеМеню" id="423"/>
+									<ExtendedTooltip name="АрхивныеЗаказыДокументПоступленияРасширеннаяПодсказка" id="424"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыID" id="171">
+									<DataPath>АрхивныеЗаказы.ID</DataPath>
+									<ContextMenu name="АрхивныеЗаказыIDКонтекстноеМеню" id="172"/>
+									<ExtendedTooltip name="АрхивныеЗаказыIDРасширеннаяПодсказка" id="235"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыДатаСоздания" id="173">
+									<DataPath>АрхивныеЗаказы.ДатаСоздания</DataPath>
+									<ContextMenu name="АрхивныеЗаказыДатаСозданияКонтекстноеМеню" id="174"/>
+									<ExtendedTooltip name="АрхивныеЗаказыДатаСозданияРасширеннаяПодсказка" id="236"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыДатаОтправки" id="175">
+									<DataPath>АрхивныеЗаказы.ДатаОтправки</DataPath>
+									<ContextMenu name="АрхивныеЗаказыДатаОтправкиКонтекстноеМеню" id="176"/>
+									<ExtendedTooltip name="АрхивныеЗаказыДатаОтправкиРасширеннаяПодсказка" id="237"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыСтатус" id="177">
+									<DataPath>АрхивныеЗаказы.Статус</DataPath>
+									<ContextMenu name="АрхивныеЗаказыСтатусКонтекстноеМеню" id="178"/>
+									<ExtendedTooltip name="АрхивныеЗаказыСтатусРасширеннаяПодсказка" id="238"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыФилиал" id="179">
+									<DataPath>АрхивныеЗаказы.Филиал</DataPath>
+									<ContextMenu name="АрхивныеЗаказыФилиалКонтекстноеМеню" id="180"/>
+									<ExtendedTooltip name="АрхивныеЗаказыФилиалРасширеннаяПодсказка" id="239"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыДистрибьютор" id="181">
+									<DataPath>АрхивныеЗаказы.Дистрибьютор</DataPath>
+									<ContextMenu name="АрхивныеЗаказыДистрибьюторКонтекстноеМеню" id="182"/>
+									<ExtendedTooltip name="АрхивныеЗаказыДистрибьюторРасширеннаяПодсказка" id="240"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыСпособОплаты" id="183">
+									<DataPath>АрхивныеЗаказы.СпособОплаты</DataPath>
+									<ContextMenu name="АрхивныеЗаказыСпособОплатыКонтекстноеМеню" id="184"/>
+									<ExtendedTooltip name="АрхивныеЗаказыСпособОплатыРасширеннаяПодсказка" id="241"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыКоличествоПозиций" id="185">
+									<DataPath>АрхивныеЗаказы.КоличествоПозиций</DataPath>
+									<ContextMenu name="АрхивныеЗаказыКоличествоПозицийКонтекстноеМеню" id="186"/>
+									<ExtendedTooltip name="АрхивныеЗаказыКоличествоПозицийРасширеннаяПодсказка" id="242"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыСумма" id="187">
+									<DataPath>АрхивныеЗаказы.Сумма</DataPath>
+									<ContextMenu name="АрхивныеЗаказыСуммаКонтекстноеМеню" id="188"/>
+									<ExtendedTooltip name="АрхивныеЗаказыСуммаРасширеннаяПодсказка" id="243"/>
+								</InputField>
+								<InputField name="АрхивныеЗаказыКомментарий" id="189">
+									<DataPath>АрхивныеЗаказы.Комментарий</DataPath>
+									<ContextMenu name="АрхивныеЗаказыКомментарийКонтекстноеМеню" id="190"/>
+									<ExtendedTooltip name="АрхивныеЗаказыКомментарийРасширеннаяПодсказка" id="244"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<Table name="ТоварыИзЗаказов" id="250">
+							<Height>6</Height>
+							<DataPath>ТоварыИзЗаказов</DataPath>
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Номенклатура из заказов</v8:content>
+								</v8:item>
+							</Title>
+							<RowFilter xsi:nil="true"/>
+							<ContextMenu name="ТоварыИзЗаказовКонтекстноеМеню" id="380"/>
+							<AutoCommandBar name="ТоварыИзЗаказовКоманднаяПанель" id="381"/>
+							<ExtendedTooltip name="ТоварыИзЗаказовРасширеннаяПодсказка" id="251"/>
+							<SearchStringAddition name="ТоварыИзЗаказовСтрокаПоиска" id="382">
+								<AdditionSource>
+									<Item>ТоварыИзЗаказов</Item>
+									<Type>SearchStringRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыИзЗаказовСтрокаПоискаКонтекстноеМеню" id="383"/>
+								<ExtendedTooltip name="ТоварыИзЗаказовСтрокаПоискаРасширеннаяПодсказка" id="384"/>
+							</SearchStringAddition>
+							<ViewStatusAddition name="ТоварыИзЗаказовСостояниеПросмотра" id="385">
+								<AdditionSource>
+									<Item>ТоварыИзЗаказов</Item>
+									<Type>ViewStatusRepresentation</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыИзЗаказовСостояниеПросмотраКонтекстноеМеню" id="386"/>
+								<ExtendedTooltip name="ТоварыИзЗаказовСостояниеПросмотраРасширеннаяПодсказка" id="387"/>
+							</ViewStatusAddition>
+							<SearchControlAddition name="ТоварыИзЗаказовУправлениеПоиском" id="388">
+								<AdditionSource>
+									<Item>ТоварыИзЗаказов</Item>
+									<Type>SearchControl</Type>
+								</AdditionSource>
+								<ContextMenu name="ТоварыИзЗаказовУправлениеПоискомКонтекстноеМеню" id="389"/>
+								<ExtendedTooltip name="ТоварыИзЗаказовУправлениеПоискомРасширеннаяПодсказка" id="390"/>
+							</SearchControlAddition>
+							<ChildItems>
+								<CheckBoxField name="ТоварыИзЗаказовЗагружать" id="252">
+									<DataPath>ТоварыИзЗаказов.Загружать</DataPath>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="ТоварыИзЗаказовЗагружатьКонтекстноеМеню" id="391"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовЗагружатьРасширеннаяПодсказка" id="392"/>
+								</CheckBoxField>
+								<InputField name="ТоварыИзЗаказовIDЗаказа" id="253">
+									<DataPath>ТоварыИзЗаказов.IDЗаказа</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовIDЗаказаКонтекстноеМеню" id="393"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовIDЗаказаРасширеннаяПодсказка" id="394"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовIDPharmcenter" id="254">
+									<DataPath>ТоварыИзЗаказов.IDPharmcenter</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовIDPharmcenterКонтекстноеМеню" id="395"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовIDPharmcenterРасширеннаяПодсказка" id="396"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовНаименование" id="255">
+									<DataPath>ТоварыИзЗаказов.Наименование</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовНаименованиеКонтекстноеМеню" id="397"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовНаименованиеРасширеннаяПодсказка" id="398"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовПроизводитель" id="256">
+									<DataPath>ТоварыИзЗаказов.Производитель</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовПроизводительКонтекстноеМеню" id="399"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовПроизводительРасширеннаяПодсказка" id="400"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовМарка" id="257">
+									<DataPath>ТоварыИзЗаказов.Марка</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовМаркаКонтекстноеМеню" id="401"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовМаркаРасширеннаяПодсказка" id="402"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовМНН" id="425">
+									<DataPath>ТоварыИзЗаказов.МНН</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовМННКонтекстноеМеню" id="426"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовМННРасширеннаяПодсказка" id="427"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовДозировка" id="428">
+									<DataPath>ТоварыИзЗаказов.Дозировка</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовДозировкаКонтекстноеМеню" id="429"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовДозировкаРасширеннаяПодсказка" id="430"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовФормаВыпуска" id="431">
+									<DataPath>ТоварыИзЗаказов.ФормаВыпуска</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовФормаВыпускаКонтекстноеМеню" id="432"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовФормаВыпускаРасширеннаяПодсказка" id="433"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовСрокГодности" id="434">
+									<DataPath>ТоварыИзЗаказов.СрокГодности</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовСрокГодностиКонтекстноеМеню" id="435"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовСрокГодностиРасширеннаяПодсказка" id="436"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовНомерСерии" id="437">
+									<DataPath>ТоварыИзЗаказов.НомерСерии</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовНомерСерииКонтекстноеМеню" id="438"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовНомерСерииРасширеннаяПодсказка" id="439"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовШтрихкод" id="258">
+									<DataPath>ТоварыИзЗаказов.Штрихкод</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовШтрихкодКонтекстноеМеню" id="403"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовШтрихкодРасширеннаяПодсказка" id="404"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовЦена" id="259">
+									<DataPath>ТоварыИзЗаказов.Цена</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовЦенаКонтекстноеМеню" id="405"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовЦенаРасширеннаяПодсказка" id="406"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовКоличествоВЗаказе" id="260">
+									<DataPath>ТоварыИзЗаказов.КоличествоВЗаказе</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовКоличествоВЗаказеКонтекстноеМеню" id="407"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовКоличествоВЗаказеРасширеннаяПодсказка" id="408"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовПоставщик" id="261">
+									<DataPath>ТоварыИзЗаказов.Поставщик</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовПоставщикКонтекстноеМеню" id="409"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовПоставщикРасширеннаяПодсказка" id="410"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовНоменклатура" id="262">
+									<DataPath>ТоварыИзЗаказов.Номенклатура</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовНоменклатураКонтекстноеМеню" id="411"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовНоменклатураРасширеннаяПодсказка" id="412"/>
+								</InputField>
+								<InputField name="ТоварыИзЗаказовОшибкаЗаписи" id="263">
+									<DataPath>ТоварыИзЗаказов.ОшибкаЗаписи</DataPath>
+									<ContextMenu name="ТоварыИзЗаказовОшибкаЗаписиКонтекстноеМеню" id="413"/>
+									<ExtendedTooltip name="ТоварыИзЗаказовОшибкаЗаписиРасширеннаяПодсказка" id="414"/>
+								</InputField>
+							</ChildItems>
+						</Table>
+						<UsualGroup name="ГруппаВыгрузкаВPharmcenter" id="340">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Выгрузка в Pharmcenter</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<Behavior>Usual</Behavior>
+							<Representation>StrongSeparation</Representation>
+							<ExtendedTooltip name="ГруппаВыгрузкаВPharmcenterРасширеннаяПодсказка" id="341"/>
+							<ChildItems>
+								<LabelDecoration name="ПредупреждениеВыгрузки" id="342">
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<TextColor>style:NegativeTextColor</TextColor>
+									<Title formatted="false">
+										<v8:item>
+											<v8:lang>ru</v8:lang>
+											<v8:content>Внимание: действие отправляет данные из 1С на портал Pharmcenter. Перед нажатием проверьте отмеченные строки в таблице обратных заказов.</v8:content>
+										</v8:item>
+									</Title>
+									<ContextMenu name="ПредупреждениеВыгрузкиКонтекстноеМеню" id="343"/>
+									<ExtendedTooltip name="ПредупреждениеВыгрузкиРасширеннаяПодсказка" id="344"/>
+								</LabelDecoration>
+								<Button name="КнопкаВыгрузитьВPharmcenter" id="345">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.СоздатьОбратныйЗаказ</CommandName>
+									<ExtendedTooltip name="КнопкаВыгрузитьВPharmcenterРасширеннаяПодсказка" id="346"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+					</ChildItems>
+				</Page>
+				<Page name="СтраницаНакладнаяУТ" id="204">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Накладная УТ</v8:content>
+						</v8:item>
+					</Title>
+					<ExtendedTooltip name="СтраницаНакладнаяУТРасширеннаяПодсказка" id="470"/>
+					<ChildItems>
+						<UsualGroup name="ГруппаПараметрыНакладнойУТ" id="471">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Параметры поступления</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Vertical</Group>
+							<ExtendedTooltip name="ГруппаПараметрыНакладнойУТРасширеннаяПодсказка" id="472"/>
+							<ChildItems>
+								<InputField name="МагазинПоступленияУТ" id="473">
+									<DataPath>МагазинПоступленияУТ</DataPath>
+									<ContextMenu name="МагазинПоступленияУТКонтекстноеМеню" id="474"/>
+									<ExtendedTooltip name="МагазинПоступленияУТРасширеннаяПодсказка" id="475"/>
+								</InputField>
+								<InputField name="СкладПоступленияУТ" id="476">
+									<DataPath>СкладПоступленияУТ</DataPath>
+									<ContextMenu name="СкладПоступленияУТКонтекстноеМеню" id="477"/>
+									<ExtendedTooltip name="СкладПоступленияУТРасширеннаяПодсказка" id="478"/>
+								</InputField>
+								<InputField name="КонтрагентПоступленияУТ" id="479">
+									<DataPath>КонтрагентПоступленияУТ</DataPath>
+									<ContextMenu name="КонтрагентПоступленияУТКонтекстноеМеню" id="480"/>
+									<ExtendedTooltip name="КонтрагентПоступленияУТРасширеннаяПодсказка" id="481"/>
+								</InputField>
+								<CheckBoxField name="СоздаватьНоменклатуруИзНакладнойУТ" id="638">
+									<DataPath>СоздаватьНоменклатуруИзНакладнойУТ</DataPath>
+									<TitleLocation>Right</TitleLocation>
+									<CheckBoxType>Auto</CheckBoxType>
+									<ContextMenu name="СоздаватьНоменклатуруИзНакладнойУТКонтекстноеМеню" id="639"/>
+									<ExtendedTooltip name="СоздаватьНоменклатуруИзНакладнойУТРасширеннаяПодсказка" id="640"/>
+								</CheckBoxField>
+								<InputField name="ВидНоменклатурыНакладнойУТ" id="641">
+									<DataPath>ВидНоменклатуры</DataPath>
+									<ContextMenu name="ВидНоменклатурыНакладнойУТКонтекстноеМеню" id="642"/>
+									<ExtendedTooltip name="ВидНоменклатурыНакладнойУТРасширеннаяПодсказка" id="643"/>
+								</InputField>
+							</ChildItems>
+						</UsualGroup>
+						<UsualGroup name="ГруппаФайлНакладнойУТ" id="482">
+							<Title>
+								<v8:item>
+									<v8:lang>ru</v8:lang>
+									<v8:content>Файл накладной</v8:content>
+								</v8:item>
+							</Title>
+							<Group>Horizontal</Group>
+							<ExtendedTooltip name="ГруппаФайлНакладнойУТРасширеннаяПодсказка" id="483"/>
+							<ChildItems>
+								<InputField name="ИмяФайлаНакладнойУТ" id="484">
+									<DataPath>ИмяФайлаНакладнойУТ</DataPath>
+									<ReadOnly>true</ReadOnly>
+									<AutoMaxWidth>false</AutoMaxWidth>
+									<ContextMenu name="ИмяФайлаНакладнойУТКонтекстноеМеню" id="485"/>
+									<ExtendedTooltip name="ИмяФайлаНакладнойУТРасширеннаяПодсказка" id="486"/>
+								</InputField>
+								<Button name="КнопкаВыбратьФайлНакладнойУТ" id="487">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ВыбратьФайлНакладнойУТ</CommandName>
+									<ExtendedTooltip name="КнопкаВыбратьФайлНакладнойУТРасширеннаяПодсказка" id="488"/>
+								</Button>
+								<Button name="КнопкаЗагрузитьНакладнуюУТ" id="489">
+									<Type>UsualButton</Type>
+									<CommandName>Form.Command.ЗагрузитьНакладнуюУТВПоступление</CommandName>
+									<ExtendedTooltip name="КнопкаЗагрузитьНакладнуюУТРасширеннаяПодсказка" id="490"/>
+								</Button>
+							</ChildItems>
+						</UsualGroup>
+						<InputField name="ДокументПоступленияУТ" id="491">
+							<DataPath>ДокументПоступленияУТ</DataPath>
+							<ContextMenu name="ДокументПоступленияУТКонтекстноеМеню" id="492"/>
+							<ExtendedTooltip name="ДокументПоступленияУТРасширеннаяПодсказка" id="493"/>
+						</InputField>
+						<LabelField name="СтатусНакладнойУТ" id="494">
+							<DataPath>СтатусНакладнойУТ</DataPath>
+							<AutoMaxWidth>false</AutoMaxWidth>
+							<ContextMenu name="СтатусНакладнойУТКонтекстноеМеню" id="495"/>
+							<ExtendedTooltip name="СтатусНакладнойУТРасширеннаяПодсказка" id="496"/>
+						</LabelField>
+					</ChildItems>
+				</Page>
+			</ChildItems>
+		</Pages>
+	</ChildItems>
+	<Attributes>
+		<Attribute name="Объект" id="1">
+			<Type>
+				<v8:Type>cfg:ExternalDataProcessorObject.PharmcenterLoadGoods</v8:Type>
+			</Type>
+			<MainAttribute>true</MainAttribute>
+		</Attribute>
+		<Attribute name="Товары" id="2">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Товары</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Загружать" id="3">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загружать</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="IDPharmcenter" id="4">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID Pharmcenter</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="5">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Наименование</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Производитель" id="6">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Производитель</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Марка" id="16">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Марка (бренд)</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЕдиницаИзмерения" id="17">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ед. изм.</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="МНН" id="7">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>МНН</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дозировка" id="18">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дозировка</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФормаВыпуска" id="19">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Форма выпуска</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СрокГодности" id="20">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Срок годности</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НомерСерии" id="21">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номер серии</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Штрихкод" id="8">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Штрихкод</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Цена" id="9">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Цена</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Поставщик" id="10">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поставщик</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Аннотация" id="11">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Аннотация</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Номенклатура" id="12">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Номенклатура</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ОшибкаЗаписи" id="44">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Ошибка записи</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="Статус" id="13">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидНоменклатуры" id="14">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид номенклатуры</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ВидыНоменклатуры</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ВидЦены" id="15">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Вид цены</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.ВидыЦен</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="Заказы" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Заказы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="ID" id="19">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаСоздания" id="20">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата создания</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОтправки" id="21">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата отправки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Статус" id="22">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Филиал" id="23">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Филиал</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дистрибьютор" id="24">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дистрибьютор</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СпособОплаты" id="25">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ оплаты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПозиций" id="26">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Позиций</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сумма" id="27">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Комментарий" id="28">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комментарий</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="АрхивныеЗаказы" id="29">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Архивные заказы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Загружать" id="45">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Загружать</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ID" id="30">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>ID</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаСоздания" id="31">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата создания</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДатаОтправки" id="32">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дата отправки</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:dateTime</v8:Type>
+						<v8:DateQualifiers>
+							<v8:DateFractions>Date</v8:DateFractions>
+						</v8:DateQualifiers>
+					</Type>
+				</Column>
+				<Column name="Статус" id="33">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Статус</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Филиал" id="34">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Филиал</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дистрибьютор" id="35">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Дистрибьютор</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СпособОплаты" id="36">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Способ оплаты</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="КоличествоПозиций" id="37">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Позиций</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Сумма" id="38">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Сумма</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Комментарий" id="39">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Комментарий</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ДанныеЗаказаJSON" id="46">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Данные заказа JSON</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЕстьВ1С" id="64">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>В 1С</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="Документ1С" id="65">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Заказ поставщику</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ЗаказПоставщику</v8:Type>
+					</Type>
+				</Column>
+				<Column name="ДокументПоступления" id="71">
+					<Title>
+						<v8:item>
+							<v8:lang>ru</v8:lang>
+							<v8:content>Поступление товаров</v8:content>
+						</v8:item>
+					</Title>
+					<Type>
+						<v8:Type>cfg:DocumentRef.ПоступлениеТоваров</v8:Type>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="ТоварыИзЗаказов" id="47">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Номенклатура из заказов</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>v8:ValueTable</v8:Type>
+			</Type>
+			<Columns>
+				<Column name="Загружать" id="48">
+					<Type>
+						<v8:Type>xs:boolean</v8:Type>
+					</Type>
+				</Column>
+				<Column name="IDЗаказа" id="49">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="IDPharmcenter" id="50">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Any</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Наименование" id="51">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Производитель" id="52">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Марка" id="53">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ЕдиницаИзмерения" id="54">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="МНН" id="55">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Дозировка" id="63">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="ФормаВыпуска" id="64">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="СрокГодности" id="65">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="НомерСерии" id="66">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Штрихкод" id="56">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Цена" id="57">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>15</v8:Digits>
+							<v8:FractionDigits>2</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="Поставщик" id="58">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Аннотация" id="59">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+				<Column name="Номенклатура" id="60">
+					<Type>
+						<v8:Type>cfg:CatalogRef.Номенклатура</v8:Type>
+					</Type>
+				</Column>
+				<Column name="КоличествоВЗаказе" id="61">
+					<Type>
+						<v8:Type>xs:decimal</v8:Type>
+						<v8:NumberQualifiers>
+							<v8:Digits>10</v8:Digits>
+							<v8:FractionDigits>0</v8:FractionDigits>
+							<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+						</v8:NumberQualifiers>
+					</Type>
+				</Column>
+				<Column name="ОшибкаЗаписи" id="62">
+					<Type>
+						<v8:Type>xs:string</v8:Type>
+						<v8:StringQualifiers>
+							<v8:Length>0</v8:Length>
+							<v8:AllowedLength>Variable</v8:AllowedLength>
+						</v8:StringQualifiers>
+					</Type>
+				</Column>
+			</Columns>
+		</Attribute>
+		<Attribute name="СтатусЗаказов" id="40">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СтатусАрхива" id="41">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СтраницаАрхива" id="42">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Страница</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="РазмерСтраницыАрхива" id="43">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Размер страницы</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:decimal</v8:Type>
+				<v8:NumberQualifiers>
+					<v8:Digits>10</v8:Digits>
+					<v8:FractionDigits>0</v8:FractionDigits>
+					<v8:AllowedSign>Nonnegative</v8:AllowedSign>
+				</v8:NumberQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаНачалаАрхива" id="636">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата начала</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДатаОкончанияАрхива" id="637">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Дата окончания</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:dateTime</v8:Type>
+				<v8:DateQualifiers>
+					<v8:DateFractions>Date</v8:DateFractions>
+				</v8:DateQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="МагазинПоступленияУТ" id="461">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Магазин</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Магазины</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СкладПоступленияУТ" id="462">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Склад</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Склады</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="КонтрагентПоступленияУТ" id="463">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Контрагент</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:CatalogRef.Контрагенты</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="ИмяФайлаНакладнойУТ" id="464">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Файл накладной</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="АдресФайлаНакладнойУТ" id="465">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Адрес файла</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="ДокументПоступленияУТ" id="466">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Поступление товаров</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>cfg:DocumentRef.ПоступлениеТоваров</v8:Type>
+			</Type>
+		</Attribute>
+		<Attribute name="СтатусНакладнойУТ" id="467">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Статус</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:string</v8:Type>
+				<v8:StringQualifiers>
+					<v8:Length>0</v8:Length>
+					<v8:AllowedLength>Variable</v8:AllowedLength>
+				</v8:StringQualifiers>
+			</Type>
+		</Attribute>
+		<Attribute name="СоздаватьНоменклатуруИзНакладнойУТ" id="497">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создавать недостающую номенклатуру из файла</v8:content>
+				</v8:item>
+			</Title>
+			<Type>
+				<v8:Type>xs:boolean</v8:Type>
+			</Type>
+		</Attribute>
+	</Attributes>
+	<Commands>
+		<Command name="ЗагрузитьСPharmcenter" id="16">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить с Pharmcenter</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗагрузитьСPharmcenter</Action>
+		</Command>
+		<Command name="СоздатьНоменклатуру" id="17">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать номенклатуру в 1С</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СоздатьНоменклатуру</Action>
+		</Command>
+		<Command name="ЗагрузитьЗаказы" id="18">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить заказы</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗагрузитьЗаказы</Action>
+		</Command>
+		<Command name="ЗагрузитьАрхивныеЗаказы" id="19">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загрузить обратные заказы</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗагрузитьАрхивныеЗаказы</Action>
+		</Command>
+		<Command name="СоздатьОбратныйЗаказ" id="22">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выгрузить в Pharmcenter (создать обратный заказ)</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Отправляет отмеченные обратные заказы на портал Pharmcenter. Требует подтверждения.</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СоздатьОбратныйЗаказ</Action>
+		</Command>
+		<Command name="ЗаписатьОбратныйЗаказВ1С" id="23">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать обратный заказ в 1С</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ЗаписатьОбратныйЗаказВ1С</Action>
+		</Command>
+		<Command name="ИзвлечьНоменклатуруИзЗаказов" id="20">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Извлечь номенклатуру из заказов</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ИзвлечьНоменклатуруИзЗаказов</Action>
+		</Command>
+		<Command name="СоздатьНоменклатуруИзЗаказов" id="21">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать номенклатуру из заказов</v8:content>
+				</v8:item>
+			</Title>
+			<Action>СоздатьНоменклатуруИзЗаказов</Action>
+		</Command>
+		<Command name="ЗаписатьШтрихкоды" id="633">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать штрихкоды в 1С</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подгружает штрихкоды из Pharmcenter (Directory/Barcode) и записывает в регистр «Штрихкоды» для существующей номенклатуры</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаписатьШтрихкоды</Action>
+		</Command>
+		<Command name="ЗаписатьШтрихкодыИзЗаказов" id="634">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Записать штрихкоды в 1С</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Подгружает штрихкоды из Pharmcenter (Directory/Barcode) и записывает в регистр «Штрихкоды» для существующей номенклатуры</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗаписатьШтрихкодыИзЗаказов</Action>
+		</Command>
+		<Command name="СинхронизироватьОбратныеЗаказы" id="635">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Синхронизировать обратные заказы</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Загружает обратные заказы из Pharmcenter за указанный период (по дате отправки), обрабатывает только со статусом «Отправлен»: обновляет номенклатуру и штрихкоды, заказы поставщику и непроведённые поступления товаров</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>СинхронизироватьОбратныеЗаказы</Action>
+		</Command>
+		<Command name="ВыбратьФайлНакладнойУТ" id="468">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Выбрать файл...</v8:content>
+				</v8:item>
+			</Title>
+			<Action>ВыбратьФайлНакладнойУТ</Action>
+		</Command>
+		<Command name="ЗагрузитьНакладнуюУТВПоступление" id="469">
+			<Title>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать поступление</v8:content>
+				</v8:item>
+			</Title>
+			<ToolTip>
+				<v8:item>
+					<v8:lang>ru</v8:lang>
+					<v8:content>Создать документ «Поступление товаров» из выбранного Excel-файла накладной УТ</v8:content>
+				</v8:item>
+			</ToolTip>
+			<Action>ЗагрузитьНакладнуюУТВПоступление</Action>
+		</Command>
+	</Commands>
+</Form>

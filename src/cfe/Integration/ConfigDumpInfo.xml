@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.20">
+	<ConfigVersions>
+		<Metadata name="Configuration.Integration" id="20a79d8c-c365-444a-81f6-347d44952f9b" configVersion="200881efd4c5dcae65ec02db372d7960147ba6b5"/>
+		<Metadata name="CommonModule.integration_ЗагрузкаНакладнойУТ" id="a1a2a3a4-b5b6-4c7d-8e9f-a1b2c3d4e5f6" configVersion="c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6"/>
+		<Metadata name="CommonModule.integration_ЗагрузкаНакладнойУТ.Module" id="a1a2a3a4-b5b6-4c7d-8e9f-a1b2c3d4e5f6.0" configVersion="d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7"/>
+		<Metadata name="CommonModule.integration_ЗагрузкаНакладнойУТКлиент" id="b2b3b4b5-c6c7-4d8e-9f0a-b1c2d3e4f5a6" configVersion="e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8"/>
+		<Metadata name="CommonModule.integration_ЗагрузкаНакладнойУТКлиент.Module" id="b2b3b4b5-c6c7-4d8e-9f0a-b1c2d3e4f5a6.0" configVersion="f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9"/>
+		<Metadata name="DataProcessor.PharmcenterLoadGoods" id="b5ec87ad-d81d-401c-a4a5-1f791fa58d57" configVersion="3a0d620d572d9d0ee6fae0000eb5520e636531c1">
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.Логин" id="11aa22bb-33cc-44dd-55ee-667788990011"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.Пароль" id="22bb33cc-44dd-55ee-6677-889900112233"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.Количество" id="33cc44dd-55ee-6677-8899-001122334455"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.Смещение" id="44dd55ee-6677-8899-0011-223344556677"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.ПерезаполнитьСуществующие" id="55ee6677-8899-0011-2233-445566778899"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.ПодгружатьНоменклатуруИзЗаказов" id="66ee7788-9900-1122-3344-556677889900"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.СоздаватьПоставщиков" id="77ff8899-0011-2233-4455-667788990011"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.ЗагружатьАннотацииИзЗаказов" id="88aa9900-1122-3344-5566-778899001122"/>
+			<Metadata name="DataProcessor.PharmcenterLoadGoods.Attribute.ОбогащатьМННИзСправочника" id="99bb0011-2233-4455-6677-889900112233"/>
+		</Metadata>
+		<Metadata name="DataProcessor.PharmcenterLoadGoods.Form.Форма" id="b24f4d31-7c9e-4b3d-ae4f-2e8c6f0b5b42" configVersion="decc5e0d1c73d658f07b4da21d5bcde7276fbc37"/>
+		<Metadata name="DataProcessor.PharmcenterLoadGoods.Form.Форма.Form" id="b24f4d31-7c9e-4b3d-ae4f-2e8c6f0b5b42.0" configVersion="6216eb78bd25dd47708e83cf31a5b29b0aea3b60"/>
+		<Metadata name="DataProcessor.PharmcenterLoadGoods.ObjectModule" id="b5ec87ad-d81d-401c-a4a5-1f791fa58d57.0" configVersion="8f0116b2939f773b7fee640131bc524d7b3b7bea"/>
+		<Metadata name="Language.Русский" id="651fab88-b6d1-41c3-b553-1caf72ed6453" configVersion="88fa89897659fc13f2f5e546967e2e3a02a1b50d"/>
+		<Metadata name="Report.NomenclatureWithoutBarcodes" id="0eaf3b71-2933-4df6-9e87-2ca9072a0c6f" configVersion="653d279ec31661e2fb40c4a6ef3bc36327989134">
+			<Metadata name="Report.NomenclatureWithoutBarcodes.Attribute.ТолькоPharmcenter" id="a1b2c3d4-e5f6-7890-abcd-ef1234567890"/>
+			<Metadata name="Report.NomenclatureWithoutBarcodes.Attribute.ПоказыватьБезШтрихкода" id="b2c3d4e5-f6a7-8901-bcde-f12345678901"/>
+			<Metadata name="Report.NomenclatureWithoutBarcodes.Attribute.ПоказыватьСоШтрихкодом" id="c3d4e5f6-a7b8-9012-cdef-123456789012"/>
+		</Metadata>
+		<Metadata name="Report.NomenclatureWithoutBarcodes.Form.Форма" id="d36f6e42-9e1f-6c4e-be5a-3a0d7a1c6c53" configVersion="e545a077cac779df3c3c1ca580fa680d8c1a584f"/>
+		<Metadata name="Report.NomenclatureWithoutBarcodes.Form.Форма.Form" id="d36f6e42-9e1f-6c4e-be5a-3a0d7a1c6c53.0" configVersion="a9a7d584106601861d6ce0252f9d9ac71462d91f"/>
+		<Metadata name="Report.NomenclatureWithoutBarcodes.ObjectModule" id="0eaf3b71-2933-4df6-9e87-2ca9072a0c6f.0" configVersion="b84edaeb252f9323b1a4bb76fc8c65daaaa4963c"/>
+		<Metadata name="Role.integration_ОсновнаяРоль" id="0a824ca3-1241-45f7-9b8a-7c68c416213b" configVersion="34c445c9f1dbd213a502e35d12288cb71bbae3a2"/>
+		<Metadata name="Subsystem.integration_Доработки" id="f14da484-4dc5-4c87-a22d-ea9ad50bb100" configVersion="79bb0ae5354313c6ddc108c1544b50d8050b645b"/>
+		<Metadata name="Subsystem.integration_Доработки.CommandInterface" id="f14da484-4dc5-4c87-a22d-ea9ad50bb100.1" configVersion="fdaec039eea90396e8275a4185f01ff2ce9f09af"/>
+	</ConfigVersions>
+</ConfigDumpInfo>

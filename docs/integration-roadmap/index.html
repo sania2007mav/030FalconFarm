@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Falcon Pharmacy — схема интеграций</title>
+  <style>
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --surface2: #21262d;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #8b949e;
+      --accent: #58a6ff;
+      --green: #3fb950;
+      --yellow: #d29922;
+      --purple: #a371f7;
+      --radius: 10px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 32px 20px 64px; }
+    h1 { font-size: 1.75rem; font-weight: 600; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); margin: 0 0 24px; font-size: 0.95rem; }
+    .banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 28px;
+    }
+    .banner strong { display: block; margin-bottom: 6px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .stat .val { font-size: 1.75rem; font-weight: 700; }
+    .stat .lbl { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+    .stat.ok .val { color: var(--green); }
+    .stat.wip .val { color: var(--yellow); }
+    .stat.future .val { color: var(--purple); }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    section h2 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .dot.green { background: var(--green); }
+    .dot.yellow { background: var(--yellow); }
+    .dot.blue { background: var(--accent); }
+    .dot.gray { background: var(--muted); }
+    .diagram {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 16px;
+      overflow-x: auto;
+    }
+    .diagram svg { display: block; margin: 0 auto; max-width: 100%; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 720px) { .grid2, .stats { grid-template-columns: 1fr; } }
+    ul.items { list-style: none; padding: 0; margin: 0; }
+    ul.items li {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    ul.items li:last-child { border-bottom: none; }
+    ul.items .title { font-weight: 600; font-size: 0.92rem; }
+    ul.items .detail { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+    .callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      background: rgba(210, 153, 34, 0.08);
+      border: 1px solid rgba(210, 153, 34, 0.35);
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .roadmap { counter-reset: rm; }
+    .roadmap li { counter-increment: rm; }
+    .roadmap .title::before {
+      content: counter(rm) ". ";
+      color: var(--purple);
+      font-weight: 700;
+    }
+    footer {
+      margin-top: 32px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      text-align: center;
+    }
+    .node-legacy { stroke-dasharray: 5 4; opacity: 0.7; }
+    text { font-family: var(--font); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Интеграции Falcon Pharmacy</h1>
+    <p class="subtitle">Схема «сделано → в работе → будущее». Pharmcenter не дорабатываем — модуль работает, но не используется.</p>
+
+    <div class="banner">
+      <strong>Стратегия</strong>
+      Переход на прямые интеграции 1С ↔ поставщики. Причина: расхождение сумм накладных между Pharmcenter и базой поставщика.
+    </div>
+
+    <div class="stats">
+      <div class="stat ok"><div class="val">5</div><div class="lbl">блоков протестировано</div></div>
+      <div class="stat wip"><div class="val">3</div><div class="lbl">поставщика в работе</div></div>
+      <div class="stat future"><div class="val">10</div><div class="lbl">пунктов roadmap</div></div>
+    </div>
+
+    <section>
+      <h2><span class="dot blue"></span> Архитектура обмена</h2>
+      <div class="diagram">
+        <svg width="520" height="280" viewBox="0 0 520 280" aria-label="Схема интеграций">
+          <!-- legacy -->
+          <line x1="260" y1="52" x2="260" y2="108" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.6"/>
+          <text x="272" y="84" fill="#8b949e" font-size="10">архив · не используем</text>
+          <rect x="172" y="8" width="176" height="44" rx="8" fill="#21262d" stroke="#484f58" class="node-legacy"/>
+          <text x="260" y="26" text-anchor="middle" fill="#8b949e" font-size="12" font-weight="500">Pharmcenter</text>
+          <text x="260" y="42" text-anchor="middle" fill="#6e7681" font-size="9">работает · не в проде</text>
+
+          <!-- suppliers -->
+          <line x1="90" y1="148" x2="260" y2="198" stroke="#58a6ff" stroke-width="2"/>
+          <line x1="260" y1="148" x2="260" y2="198" stroke="#58a6ff" stroke-width="2"/>
+          <line x1="430" y1="148" x2="260" y2="198" stroke="#58a6ff" stroke-width="2"/>
+          <text x="175" y="178" fill="#8b949e" font-size="9">прямой обмен</text>
+
+          <rect x="20" y="118" width="140" height="44" rx="8" fill="#161b22" stroke="#d29922"/>
+          <text x="90" y="136" text-anchor="middle" fill="#e6edf3" font-size="12">Рауза</text>
+          <text x="90" y="152" text-anchor="middle" fill="#8b949e" font-size="9">в настройке</text>
+
+          <rect x="190" y="118" width="140" height="44" rx="8" fill="#161b22" stroke="#d29922"/>
+          <text x="260" y="136" text-anchor="middle" fill="#e6edf3" font-size="12">Медсервис</text>
+          <text x="260" y="152" text-anchor="middle" fill="#8b949e" font-size="9">в настройке</text>
+
+          <rect x="360" y="118" width="140" height="44" rx="8" fill="#161b22" stroke="#d29922"/>
+          <text x="430" y="136" text-anchor="middle" fill="#e6edf3" font-size="12">Стофарм</text>
+          <text x="430" y="152" text-anchor="middle" fill="#8b949e" font-size="9">в настройке</text>
+
+          <!-- 1C core -->
+          <rect x="172" y="198" width="176" height="52" rx="8" fill="#21262d" stroke="#58a6ff" stroke-width="2"/>
+          <text x="260" y="228" text-anchor="middle" fill="#e6edf3" font-size="14" font-weight="600">1С Аптека</text>
+        </svg>
+      </div>
+      <p class="hint">Центральная база: номенклатура, заказы, поступления, продажи.</p>
+    </section>
+
+    <div class="grid2">
+      <section>
+        <h2><span class="dot green"></span> Сделано и протестировано</h2>
+        <ul class="items">
+          <li><div class="title">Товары в 1С</div><div class="detail">Каталог, штрихкоды, аннотации (ошибка API Pharmcenter)</div></li>
+          <li><div class="title">Поставщики</div><div class="detail">Загрузка через Pharmcenter</div></li>
+          <li><div class="title">Обратные накладные</div><div class="detail">Кол-во, цена, срок годности, серия</div></li>
+          <li><div class="title">Проблема сумм</div><div class="detail">Накладная поставщика ≠ Pharmcenter</div></li>
+          <li><div class="title">Решение</div><div class="detail">Прямые интеграции с поставщиками</div></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="dot yellow"></span> Сейчас в работе</h2>
+        <ul class="items">
+          <li><div class="title">Рауза</div><div class="detail">Формат обмена, тестовые накладные, сверка сумм</div></li>
+          <li><div class="title">Медсервис</div><div class="detail">Индивидуальный контур интеграции</div></li>
+          <li><div class="title">Стофарм</div><div class="detail">Индивидуальный контур интеграции</div></li>
+        </ul>
+        <div class="callout"><strong>Критерий готовности:</strong> суммы в 1С = документ поставщика.</div>
+      </section>
+    </div>
+
+    <section>
+      <h2><span class="dot blue"></span> Будущие доработки (Приложение № 3)</h2>
+      <ul class="items roadmap">
+        <li><div class="title">Автозаказ</div><div class="detail">Продажи 30 дн., остатки, страховой запас, минимумы</div></li>
+        <li><div class="title">Светофор остатков</div><div class="detail">Красный / жёлтый / зелёный + синий для накладных &gt; 3 дней</div></li>
+        <li><div class="title">Неликвиды</div><div class="detail">Отчёты 30 / 60 / 90 дней без продаж</div></li>
+        <li><div class="title">Сроки годности</div><div class="detail">Отчёт «Скоро истекает» + уведомления</div></li>
+        <li><div class="title">Матрица ассортимента</div><div class="detail">Контроль обязательных позиций (ТОР-1500)</div></li>
+        <li><div class="title">Аналоги и допродажи</div><div class="detail">Подсказки фармацевту</div></li>
+        <li><div class="title">ABC / XYZ</div><div class="detail">Классификация и управление запасами</div></li>
+        <li><div class="title">Дашборд руководителя</div><div class="detail">Оборот, чеки, наценка по аптекам</div></li>
+        <li><div class="title">Инвентаризация</div><div class="detail">Сканер, возвраты, списания</div></li>
+        <li><div class="title">Цены и мотивация</div><div class="detail">Предельные цены, бонусы фармацевтам</div></li>
+      </ul>
+    </section>
+
+    <footer>Falcon Pharmacy · интеграции 1С · обновлено июнь 2026</footer>
+  </div>
+</body>
+</html>

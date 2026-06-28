@@ -1,0 +1,13 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ConfigDumpInfo xmlns="http://v8.1c.ru/8.3/xcf/dumpinfo" xmlns:xen="http://v8.1c.ru/8.3/xcf/enums" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" format="Hierarchical" version="2.20">
+	<ConfigVersions>
+		<Metadata name="CommonModule.ph_Pharmcenter" id="a8f3e2d1-4b5c-6d7e-8f90-a1b2c3d4e5f6" configVersion="0000000000000000000000000000000000000001"/>
+		<Metadata name="Configuration.phCenter" id="1c14106e-a332-42cc-8099-10ad2da24aa4" configVersion="0000000000000000000000000000000000000002"/>
+		<Metadata name="DataProcessor.ph_ЗагрузкаДанныхPharmcenter" id="c7d8e9f0-a1b2-4c3d-5e6f-7890abcdef12" configVersion="0000000000000000000000000000000000000003"/>
+		<Metadata name="DataProcessor.ph_ЗагрузкаДанныхPharmcenter.Form.Форма" id="b24f4d31-7c9e-4b3d-ae4f-2e8c6f0b5b42" configVersion="0000000000000000000000000000000000000004"/>
+		<Metadata name="Language.Русский" id="40ca6437-1c08-4b4f-84ab-7addb93eaf1e" configVersion="c05140bf517eb597a150e7c5a4b8a7e228028438"/>
+		<Metadata name="Role.ph_ОсновнаяРоль" id="e06dd5d1-f378-45c3-9934-87ab8f8c7500" configVersion="0000000000000000000000000000000000000005"/>
+		<Metadata name="Role.ph_ОсновнаяРоль.Rights" id="e06dd5d1-f378-45c3-9934-87ab8f8c7500.0" configVersion="0000000000000000000000000000000000000006"/>
+		<Metadata name="Subsystem.ph_Pharmcenter" id="21a6b64c-3790-4d78-b610-5070ac434049" configVersion="0000000000000000000000000000000000000007"/>
+	</ConfigVersions>
+</ConfigDumpInfo>
