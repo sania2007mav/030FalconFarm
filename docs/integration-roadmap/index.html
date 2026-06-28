@@ -132,14 +132,19 @@
     </div>
 
     <div class="banner" style="border-left-color: #3fb950;">
-      <strong>Рауза и Медсервис — готово</strong>
-      Поставщики присылают накладные в виде Excel-печатных форм. Из них подгружаем реальные данные по их базе — документы поступления в 1С уже посажены этим способом.
+      <strong>Сейчас: Excel</strong>
+      Рауза и Медсервис — накладные в Excel-печатных формах, данные из базы поставщика, документы в 1С посажены.
+    </div>
+
+    <div class="banner" style="border-left-color: #8b949e;">
+      <strong>Дальше: API</strong>
+      API и налаженные каналы связи у прямых поставщиков пока не работают. Следующий этап — автоматическая загрузка через API или аналогичные каналы.
     </div>
 
     <div class="stats">
       <div class="stat ok"><div class="val">7</div><div class="lbl">блоков протестировано</div></div>
-      <div class="stat wip"><div class="val">1</div><div class="lbl">поставщик в работе</div></div>
-      <div class="stat future"><div class="val">10</div><div class="lbl">пунктов roadmap</div></div>
+      <div class="stat wip"><div class="val">2</div><div class="lbl">задачи в работе</div></div>
+      <div class="stat future"><div class="val">11</div><div class="lbl">пунктов roadmap</div></div>
     </div>
 
     <section>
@@ -156,20 +161,21 @@
           <!-- suppliers -->
           <line x1="90" y1="148" x2="260" y2="198" stroke="#58a6ff" stroke-width="2"/>
           <line x1="260" y1="148" x2="260" y2="198" stroke="#58a6ff" stroke-width="2"/>
-          <line x1="430" y1="148" x2="260" y2="198" stroke="#58a6ff" stroke-width="2"/>
-          <text x="175" y="178" fill="#8b949e" font-size="9">прямой обмен</text>
+          <line x1="430" y1="148" x2="260" y2="198" stroke="#8b949e" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.7"/>
+          <text x="120" y="178" fill="#8b949e" font-size="9">Excel · сейчас</text>
+          <text x="400" y="178" fill="#6e7681" font-size="9">канал · нет</text>
 
           <rect x="20" y="118" width="140" height="44" rx="8" fill="#161b22" stroke="#3fb950"/>
           <text x="90" y="136" text-anchor="middle" fill="#e6edf3" font-size="12">Рауза</text>
-          <text x="90" y="152" text-anchor="middle" fill="#3fb950" font-size="9">Excel · готово</text>
+          <text x="90" y="152" text-anchor="middle" fill="#3fb950" font-size="9">Excel · сейчас</text>
 
           <rect x="190" y="118" width="140" height="44" rx="8" fill="#161b22" stroke="#3fb950"/>
           <text x="260" y="136" text-anchor="middle" fill="#e6edf3" font-size="12">Медсервис</text>
-          <text x="260" y="152" text-anchor="middle" fill="#3fb950" font-size="9">Excel · готово</text>
+          <text x="260" y="152" text-anchor="middle" fill="#3fb950" font-size="9">Excel · сейчас</text>
 
           <rect x="360" y="118" width="140" height="44" rx="8" fill="#161b22" stroke="#d29922"/>
           <text x="430" y="136" text-anchor="middle" fill="#e6edf3" font-size="12">Стофарм</text>
-          <text x="430" y="152" text-anchor="middle" fill="#8b949e" font-size="9">в настройке</text>
+          <text x="430" y="152" text-anchor="middle" fill="#8b949e" font-size="9">канал · нет</text>
 
           <!-- 1C core -->
           <rect x="172" y="198" width="176" height="52" rx="8" fill="#21262d" stroke="#58a6ff" stroke-width="2"/>
@@ -188,23 +194,25 @@
           <li><div class="title">Обратные накладные</div><div class="detail">Кол-во, цена, срок годности, серия</div></li>
           <li><div class="title">Проблема сумм</div><div class="detail">Накладная поставщика ≠ Pharmcenter</div></li>
           <li><div class="title">Решение</div><div class="detail">Прямые интеграции с поставщиками</div></li>
-          <li><div class="title">Рауза — накладные</div><div class="detail">Excel-печатные формы; данные из базы поставщика; документы в 1С посажены</div></li>
-          <li><div class="title">Медсервис — накладные</div><div class="detail">Excel-печатные формы; данные из базы поставщика; документы в 1С посажены</div></li>
+          <li><div class="title">Рауза — накладные (Excel)</div><div class="detail">Печатные формы → данные из базы → документы в 1С. API пока нет</div></li>
+          <li><div class="title">Медсервис — накладные (Excel)</div><div class="detail">Печатные формы → данные из базы → документы в 1С. API пока нет</div></li>
         </ul>
       </section>
 
       <section>
         <h2><span class="dot yellow"></span> Сейчас в работе</h2>
         <ul class="items">
-          <li><div class="title">Стофарм</div><div class="detail">Индивидуальный контур интеграции</div></li>
+          <li><div class="title">Стофарм</div><div class="detail">Канал не налажен — ни Excel, ни API</div></li>
+          <li><div class="title">API и автоканалы</div><div class="detail">У всех прямых поставщиков автоматический обмен пока не настроен — следующий этап</div></li>
         </ul>
-        <div class="callout"><strong>Критерий готовности:</strong> суммы в 1С = документ поставщика.</div>
+        <div class="callout"><strong>Сейчас vs дальше:</strong> Excel работает у Раузы и Медсервиса; API — в планах.</div>
       </section>
     </div>
 
     <section>
       <h2><span class="dot blue"></span> Будущие доработки (Приложение № 3)</h2>
       <ul class="items roadmap">
+        <li><div class="title">Автозагрузка накладных (API)</div><div class="detail">Автоматический обмен с поставщиками через API вместо Excel</div></li>
         <li><div class="title">Автозаказ</div><div class="detail">Продажи 30 дн., остатки, страховой запас, минимумы</div></li>
         <li><div class="title">Светофор остатков</div><div class="detail">Красный / жёлтый / зелёный + синий для накладных &gt; 3 дней</div></li>
         <li><div class="title">Неликвиды</div><div class="detail">Отчёты 30 / 60 / 90 дней без продаж</div></li>
